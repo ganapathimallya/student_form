@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Students</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="directory-card">
+            <div class="directory-header">
+                <div>
+                    <span class="badge">Student Directory</span>
+                    <h1 id="studentCount">Registered Students (0)</h1>
+                </div>
+                <a href="index.html" class="btn btn-primary">+ New Registration</a>
+            </div>
+            <div id="studentContent"></div>
+        </div>
+    </div>
+    <script>
+        const students = JSON.parse(localStorage.getItem("studentRegistrations") || "[]");
+        document.getElementById("studentCount").textContent = `Registered Students (${students.length})`;
+
+        const content = document.getElementById("studentContent");
+        if (students.length === 0) {
+            content.innerHTML = '<div class="empty-state"><p>No students have registered yet.</p><a href="index.html" class="btn btn-secondary">Go to Registration Form</a></div>';
+        } else {
+            content.innerHTML = `
+                <div class="table-wrap"><table><thead><tr><th>#</th><th>USN</th><th>Full Name</th><th>Department</th><th>Semester</th><th>Email</th><th>Phone</th><th>Gender</th></tr></thead>
+                <tbody>${students.map((student, index) => `<tr><td>${index + 1}</td><td><strong>${escapeHtml(student.usn)}</strong></td><td>${escapeHtml(student.full_name)}</td><td>${escapeHtml(student.department)}</td><td>${escapeHtml(student.semester)}</td><td>${escapeHtml(student.email)}</td><td>${escapeHtml(student.phone)}</td><td>${escapeHtml(student.gender)}</td></tr>`).join("")}</tbody></table></div>`;
+        }
+
+        function escapeHtml(value) {
+            const element = document.createElement("div");
+            element.textContent = value;
+            return element.innerHTML;
+        }
+    </script>
+</body>
+</html>

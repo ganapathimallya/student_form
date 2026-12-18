@@ -31,6 +31,24 @@ document.addEventListener("DOMContentLoaded", function () {
             errorBox.textContent = message;
         } else {
             errorBox.textContent = "";
+            event.preventDefault();
+
+            const record = {
+                full_name: fullName,
+                usn: usn.toUpperCase(),
+                email: email,
+                phone: phone,
+                department: department,
+                semester: semester,
+                gender: gender.value,
+                address: address,
+                submitted_at: new Date().toISOString()
+            };
+
+            const records = JSON.parse(localStorage.getItem("studentRegistrations") || "[]");
+            records.push(record);
+            localStorage.setItem("studentRegistrations", JSON.stringify(records));
+            window.location.href = "student.html";
         }
     });
 });
